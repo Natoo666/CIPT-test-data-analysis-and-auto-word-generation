@@ -240,6 +240,17 @@ def match_import_form(measurement,pitch,row,column):
 #     return fig
 
 def plot_measuring_time3(df0, times, title=""):
+    '''
+    input form:
+     测试次数  RA_LRS (Ω·μm²)  RA_HRS (Ω·μm²)  TMR (%)
+0        1          237.6          466.0     96.09
+1        2          236.3          465.4     96.96
+2        3          236.2          474.5     100.89
+3      标准差        0.79            5.1      2.56
+4     RSD (%)       0.33%          1.09%      2.61%
+5      平均值       236.72         468.65     97.98
+       
+    '''
     df=df0.iloc[0:times]
     RA_H=df['RA_HRS (Ω·μm²)']
     RA_L=df['RA_LRS (Ω·μm²)']
