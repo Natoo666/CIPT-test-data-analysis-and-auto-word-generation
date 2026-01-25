@@ -10,8 +10,8 @@ def run_pipeline(
     input_folder,
     output_folder,
     word_path,
-    measure_times=3,
-    column_number=24,
+    measure_times,
+    column_number,
     row_number=8,
     points=None,
     column_arrangement=None,
@@ -22,7 +22,7 @@ def run_pipeline(
         column_arrangement = ["按压", "重复", "按压", "重复"]
 
     os.makedirs(output_folder, exist_ok=True)
-    fitting_folder = os.path.join(output_folder, "Fittingresult")
+    fitting_folder = os.path.join(output_folder, "Fitting_result")
     os.makedirs(fitting_folder, exist_ok=True)
 
     all_data_arrays, pitch_values = rd.collect_data_in_arrays(

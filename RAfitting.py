@@ -13,7 +13,7 @@ R_b0 = 1.0; delta_R_b = 1.0
 RA_low0_val = 260.0; delta_RA_low = 200.0
 RA_high0_val = 500.0; delta_RA_high = 500.0
 # ==============================
-def pile(df, output_dir, measuretimes=3):
+def pile(df, output_dir, measuretimes):
     os.makedirs(output_dir, exist_ok=True)
     print(f"📁 输出目录: {output_dir}")
     
@@ -27,8 +27,8 @@ def pile(df, output_dir, measuretimes=3):
     for i in range(measuretimes):  # 10 组
         s_lrs_col = 2 * i
         lrs_col = 2 * i + 1
-        s_hrs_col = 6 + 2 * i
-        hrs_col = 6 + 2 * i + 1
+        s_hrs_col = 2 * measuretimes + 2 * i
+        hrs_col = 2 * measuretimes + 2 * i + 1
 
         s_lrs = df.iloc[:, s_lrs_col].astype(float).values
         LRS = df.iloc[:, lrs_col].astype(float).values
