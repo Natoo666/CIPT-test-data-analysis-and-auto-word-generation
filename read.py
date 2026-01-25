@@ -9,8 +9,8 @@ from docx.shared import Inches
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt
-input_folder=r"F:\科研实训\20260116"
-output_folder=r"F:\科研实训"
+# input_folder=r"F:\科研实训\20260116"
+# output_folder=r"F:\科研实训"
 # How the data is arranged
 # column_number=24
 # column_number_per_method=column_number//4
@@ -465,7 +465,7 @@ def insert_times_table2(doc, df):
 
     # 2. 填充数据 (1到10行)
     for i in range(1, repeated_times+1):
-        for j in range(repeated_times+1):
+        for j in range(0, 4):
             # df 的索引通常从 0 开始，如果 df 第一行就是数据，df 用 i-1
             val = df.iat[i-1, j] 
             table.cell(i, j).text = format_number(val)
