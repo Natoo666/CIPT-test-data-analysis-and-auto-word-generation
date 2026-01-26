@@ -527,6 +527,89 @@ def set_chinese_font(doc):
         except Exception as e2:
             print(f"设置备选字体失败: {e2}")
 
+def plot_points(list_of_df, measuretimes, points):
+    x=points
+    y_RA_LRS=[]
+    y_RA_HRS=[]
+    TMR=[]
+    LRS_err=[]
+    HRS_err=[]
+    TMR_err=[]
+    '''
+    df =       测试次数 RA_LRS (Ω·μm²) RA_HRS (Ω·μm²) TMR (%)
+     0        1          237.6          466.0   96.09
+     1        2          236.3          465.4   96.96
+     2        3          236.2          474.5  100.89
+     3      标准差           0.79            5.1    2.56
+     4  RSD (%)          0.33%          1.09%   2.61%
+     5      平均值         236.72         468.65   97.98  
+    '''
+    for df in list_of_df:
+        y_RA_LRS.append(df.iat[measuretimes+2,1]) 
+        LRS_err.append(df.iat[measuretimes,1]) 
+
+        y_RA_HRS.append(df.iat[measuretimes+2,2])
+        HRS_err.append(df.iat[measuretimes,2])
+
+        TMR.append(df.iat[measuretimes+2,3])
+        TMR_err.append(df.iat[measuretimes,3])
+
+    fig, ax1=plt.subplots(figsize=(8,6),layout="constrained")
+    ax1.errorbar(x, y_RA_LRS, 
+                 yerr=LRS_err, 
+                 fmt='o', 
+                 markersize=10, 
+                 color='k', 
+                 ecolor="k", 
+                 elinewidth=3, 
+                 capsize=5, 
+                 linestyle=None, 
+                 label=r'$RA_{\mathrm{low}} \pm \mathrm{std}$')
+    ax1.errorbar(x, y_RA_HRS,
+                 yerr=HRS_err, 
+                 fmt='o', 
+                 markersize=10, 
+                 color='red', 
+                 ecolor="red", 
+                 elinewidth=3, 
+                 capsize=5, 
+                 linestyle=None, 
+                 label=r'$RA_{\mathrm{high}} \pm \mathrm{std}$')
+    ax2=ax1.twinx()
+
+    ax2.errorbar(x, TMR,
+                 yerr=TMR_err,  
+                 linewidth=2.5,
+                 marker='D',
+                 markersize=8, 
+                 color='b', 
+                 ecolor='b', 
+                 elinewidth=3, 
+                 capsize=5, 
+                 label=r'$TMR$'
+                 )
+    #set labels
+    ax1.set_xlabel('Test Points', fontsize=15)
+    ax1.set_ylabel('RA (Ω·μm²)', fontsize=15)
+    ax2.set_ylabel('TMR (%)', fontsize=15)
+
+    lines=[]
+    labels=[]
+    for ax in [ax1, ax2]:
+        h, l = ax.get_legend_handles_labels()
+        lines.extend(h)
+        labels.extend(l)
+    # set legend
+    ax1.legend(lines, labels, bbox_to_anchor=(0., 1.02, 1., .102), loc='lower left',
+                      ncols=3, mode="expand", borderaxespad=0. ,fontsize=11)
+    ax2.margins(y=0.5)
+    ax1.margins(y=0.2)
+
+    plt.close()
+    return fig
+
+    
+        
 if __name__=="__main__":
 
     # df=pd.read_excel(r'F:\科研实训\output5\Fittingresult\P2_fitting1_按压\analysis.xlsx')

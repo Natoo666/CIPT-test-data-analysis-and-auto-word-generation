@@ -109,14 +109,27 @@ def run_pipeline(
             rd.insert_times_table2(doc, points_data[3])
             doc.add_page_break()
 
+    rd.add_format_heading(doc,"3.4 多点mapping测试")
+    rd.add_image_centered(doc,r"F:\科研实训\final version\Mapping位置示意图.png",width=Inches(3))
+    rd.add_title(doc, f"图{2*len(points)+1}. Mapping位置示意图")
+
+    for i, j in enumerate([0,len(points)]):    
+        rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
+        fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
+        figure_path1 = os.path.join(output_folder, f"{column_arrangement[i]}.png")
+        fig3.savefig(figure_path1, dpi=400)
+        
+        rd.add_image_centered(doc, figure_path1, width = Inches(5))
+
+
+
     doc.save(word_path)
     return word_path
 
-
 if __name__ == "__main__":
     input_folder = r"C:\Users\OMEN\Desktop\数据处理\10组"
-    output_folder = r"F:\科研实训\output_10_test_1"
-    word_path = r"F:\科研实训\generated_report_10_1.docx"
+    output_folder = r"F:\科研实训\add_mapping_1"
+    word_path = r"F:\科研实训\add_mapping_1.docx"
     measure_times = 10
     column_number = 80
     row_number = 8
