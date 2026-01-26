@@ -1,0 +1,22 @@
+# Python 编译缓存
+__pycache__/
+*.pyc
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 打包产物
+build/
+dist/
+*.spec
+
+# 数据文件 (如果你有数据文件夹，建议也加上)
+# data/
+# *.csv
+# *.dat
+
+# IDE 配置文件
+.vscode/
+.idea/
