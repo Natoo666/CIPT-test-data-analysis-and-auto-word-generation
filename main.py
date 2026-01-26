@@ -110,30 +110,33 @@ def run_pipeline(
             doc.add_page_break()
 
     rd.add_format_heading(doc,"3.4 多点mapping测试")
-    rd.add_image_centered(doc,r"F:\科研实训\final version\Mapping位置示意图.png",width=Inches(3))
-    rd.add_title(doc, f"图{2*len(points)+1}. Mapping位置示意图")
+    rd.add_image_centered(doc,r"F:\科研实训\final version\Mapping位置示意图.png",width=Inches(2))
+    rd.add_title(doc, f"图{4*len(points)+1}. Mapping位置示意图")
 
     for i, j in enumerate([0,len(points)]):    
-        rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
+        rd.add_format_heading(doc,f"单点{column_arrangement[0]}测试")
         fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
-        figure_path1 = os.path.join(output_folder, f"{column_arrangement[i]}.png")
+        figure_path1 = os.path.join(output_folder, f"{column_arrangement[0]}.png")
         fig3.savefig(figure_path1, dpi=400)
-        
         rd.add_image_centered(doc, figure_path1, width = Inches(5))
 
+        rd.add_format_heading(doc,f"单点{column_arrangement[1]}测试")
+        rd.insert_mapping_table(doc,times_table[j:j+len(points)], measure_times, points)
+
+    
 
 
     doc.save(word_path)
     return word_path
 
 if __name__ == "__main__":
-    input_folder = r"C:\Users\OMEN\Desktop\数据处理\10组"
-    output_folder = r"F:\科研实训\add_mapping_1"
-    word_path = r"F:\科研实训\add_mapping_1.docx"
+    input_folder = r"F:\科研实训\20260117"
+    output_folder = r"F:\科研实训\add_mapping_table_2"
+    word_path = r"F:\科研实训\add_mapping_table_2.docx"
     measure_times = 10
     column_number = 80
     row_number = 8
-    points = [1]
+    points = [1,2]
     column_arrangement = ["按压", "重复", "按压", "重复"]
 
     result = run_pipeline(

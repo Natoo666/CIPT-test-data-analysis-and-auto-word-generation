@@ -602,13 +602,85 @@ def plot_points(list_of_df, measuretimes, points):
     # set legend
     ax1.legend(lines, labels, bbox_to_anchor=(0., 1.02, 1., .102), loc='lower left',
                       ncols=3, mode="expand", borderaxespad=0. ,fontsize=11)
-    ax2.margins(y=0.5)
+    ax2.margins(y=0.8)
     ax1.margins(y=0.2)
 
     plt.close()
     return fig
 
-    
+def insert_mapping_table(doc,list_of_df,measuretimes,points):
+    x=points
+    y_RA_LRS=[]
+    y_RA_HRS=[]
+    TMR=[]
+    LRS_err=[]
+    HRS_err=[]
+    TMR_err=[]
+    '''
+    form of elements in list_of_df
+    df =       测试次数 RA_LRS (Ω·μm²) RA_HRS (Ω·μm²) TMR (%)
+     0        1          237.6          466.0   96.09
+     1        2          236.3          465.4   96.96
+     2        3          236.2          474.5  100.89
+     3      标准差           0.79            5.1    2.56
+     4  RSD (%)          0.33%          1.09%   2.61%
+     5      平均值         236.72         468.65   97.98  
+    '''
+    for df in list_of_df:
+        y_RA_LRS.append(df.iat[measuretimes+2,1]) 
+        LRS_err.append(df.iat[measuretimes,1]) 
+
+        y_RA_HRS.append(df.iat[measuretimes+2,2])
+        HRS_err.append(df.iat[measuretimes,2])
+
+        TMR.append(df.iat[measuretimes+2,3])
+        TMR_err.append(df.iat[measuretimes,3])
+
+    # build table: header + data rows + std + RSD
+    row_count = len(x) + 3
+    table = doc.add_table(rows=row_count, cols=4)
+    table.style = 'Table Grid'
+
+    header = ['position number', 'RA_LRS (Ω·μm²)', 'RA_HRS (Ω·μm²)', 'TMR (%)']
+    for i, headername in enumerate(header):
+        table.cell(0, i).text = headername
+
+    def fmt_val(val):
+        return str(round(float(val), 2))
+
+    # fill data rows
+    for i, pos in enumerate(x, start=1):
+        table.cell(i, 0).text = str(pos)
+        table.cell(i, 1).text = fmt_val(y_RA_LRS[i-1])
+        table.cell(i, 2).text = fmt_val(y_RA_HRS[i-1])
+        table.cell(i, 3).text = fmt_val(TMR[i-1])
+
+    # std and RSD rows (sample std, ddof=1)
+    std_lrs = float(np.std(y_RA_LRS, ddof=1)) if len(y_RA_LRS) > 1 else 0.0
+    std_hrs = float(np.std(y_RA_HRS, ddof=1)) if len(y_RA_HRS) > 1 else 0.0
+    std_tmr = float(np.std(TMR, ddof=1)) if len(TMR) > 1 else 0.0
+
+    mean_lrs = float(np.mean(y_RA_LRS)) if len(y_RA_LRS) > 0 else 0.0
+    mean_hrs = float(np.mean(y_RA_HRS)) if len(y_RA_HRS) > 0 else 0.0
+    mean_tmr = float(np.mean(TMR)) if len(TMR) > 0 else 0.0
+
+    rsd_lrs = std_lrs / mean_lrs * 100 if mean_lrs != 0 else 0.0
+    rsd_hrs = std_hrs / mean_hrs * 100 if mean_hrs != 0 else 0.0
+    rsd_tmr = std_tmr / mean_tmr * 100 if mean_tmr != 0 else 0.0
+
+    std_row = len(x) + 1
+    rsd_row = len(x) + 2
+
+    table.cell(std_row, 0).text = 'std'
+    table.cell(std_row, 1).text = fmt_val(std_lrs)
+    table.cell(std_row, 2).text = fmt_val(std_hrs)
+    table.cell(std_row, 3).text = fmt_val(std_tmr)
+
+    table.cell(rsd_row, 0).text = 'RSD (%)'
+    table.cell(rsd_row, 1).text = f"{round(rsd_lrs, 2)}%"
+    table.cell(rsd_row, 2).text = f"{round(rsd_hrs, 2)}%"
+    table.cell(rsd_row, 3).text = f"{round(rsd_tmr, 2)}%"
+
         
 if __name__=="__main__":
 
