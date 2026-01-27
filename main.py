@@ -15,11 +15,14 @@ def run_pipeline(
     row_number=8,
     points=None,
     column_arrangement=None,
+    ra_params=None,
 ):
     if points is None:
         points = [1]
     if column_arrangement is None:
         column_arrangement = ["按压", "重复", "按压", "重复"]
+    if ra_params is None:
+        ra_params = RAfitting.DEFAULT_PARAMS
 
     os.makedirs(output_folder, exist_ok=True)
     fitting_folder = os.path.join(output_folder, "Fitting_result")
@@ -61,7 +64,9 @@ def run_pipeline(
             )
             subfolder_name = f"P{points[j]}_{column_arrangement[i]}"
             fitting_subfolder = os.path.join(fitting_folder, subfolder_name)
-            df0 = RAfitting.pile(df, fitting_subfolder, measuretimes=measure_times)
+            df0 = RAfitting.pile(
+                df, fitting_subfolder, measuretimes=measure_times, params=ra_params
+            )
             times_table.append(df0)
 
             fig2 = rd.plot_measuring_time3(df0, measure_times)
@@ -114,14 +119,13 @@ def run_pipeline(
     rd.add_title(doc, f"图{4*len(points)+1}. Mapping位置示意图")
 
     for i, j in enumerate([0,len(points)]):    
-        rd.add_format_heading(doc,f"单点{column_arrangement[0]}测试")
+        rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
         fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
         figure_path1 = os.path.join(output_folder, f"{column_arrangement[0]}.png")
         fig3.savefig(figure_path1, dpi=400)
         rd.add_image_centered(doc, figure_path1, width = Inches(5))
 
-        rd.add_title('多点mapping')
-        rd.add_format_heading(doc,f"单点{column_arrangement[1]}测试")
+        rd.add_title(doc,'多点mapping')
         rd.insert_mapping_table(doc,times_table[j:j+len(points)], measure_times, points)
 
     
@@ -139,6 +143,7 @@ if __name__ == "__main__":
     row_number = 8
     points = [1,2]
     column_arrangement = ["按压", "重复", "按压", "重复"]
+    ra_params = RAfitting.DEFAULT_PARAMS
 
     result = run_pipeline(
         input_folder=input_folder,
@@ -149,5 +154,6 @@ if __name__ == "__main__":
         row_number=row_number,
         points=points,
         column_arrangement=column_arrangement,
+        ra_params=ra_params,
     )
     print(f"generated word file {result}")

@@ -1,4 +1,4 @@
-import numpy as np
+﻿import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
 from scipy.special import k0
@@ -8,12 +8,26 @@ from datetime import datetime
 
 #参数设置
 # ==============================
-R_t0 = 20.0; delta_R_t =15.0
-R_b0 = 1.0; delta_R_b = 1.0
-RA_low0_val = 260.0; delta_RA_low = 200.0
-RA_high0_val = 500.0; delta_RA_high = 500.0
+DEFAULT_PARAMS = {
+    "R_t0": 20.0,
+    "delta_R_t": 15.0,
+    "R_b0": 1.0,
+    "delta_R_b": 1.0,
+    "RA_low0_val": 260.0,
+    "delta_RA_low": 200.0,
+    "RA_high0_val": 500.0,
+    "delta_RA_high": 500.0,
+}
+
+
+def _merge_params(params):
+    merged = DEFAULT_PARAMS.copy()
+    if params:
+        merged.update(params)
+    return merged
 # ==============================
-def pile(df, output_dir, measuretimes):
+def pile(df, output_dir, measuretimes, params=None):
+    params = _merge_params(params)
     os.makedirs(output_dir, exist_ok=True)
     print(f"📁 输出目录: {output_dir}")
     
@@ -39,7 +53,7 @@ def pile(df, output_dir, measuretimes):
             print(f"⚠️ 警告：组 {i+1} 的 s 值在 LRS 和 HRS 中不完全一致，以 LRS 为准。")
 
         s = s_lrs
-        result = fit_one_group(s, LRS, HRS, i+1)
+        result = fit_one_group(s, LRS, HRS, i + 1, params)
         if result is None:
             continue
 
@@ -242,7 +256,15 @@ def mtj_model(s, R_b, R_t, lamda):
 # ==============================
 # 拟合单组数据
 # ==============================
-def fit_one_group(s, LRS, HRS, group_idx):
+def fit_one_group(s, LRS, HRS, group_idx, params):
+    R_t0 = params["R_t0"]
+    delta_R_t = params["delta_R_t"]
+    R_b0 = params["R_b0"]
+    delta_R_b = params["delta_R_b"]
+    RA_low0_val = params["RA_low0_val"]
+    delta_RA_low = params["delta_RA_low"]
+    RA_high0_val = params["RA_high0_val"]
+    delta_RA_high = params["delta_RA_high"]
     # 自动判断低阻态（数值更小）
     if np.sum(LRS) < np.sum(HRS):
         R_low, R_high = LRS, HRS
