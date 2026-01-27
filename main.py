@@ -136,8 +136,8 @@ def run_pipeline(
 
 if __name__ == "__main__":
     input_folder = r"F:\科研实训\20260117"
-    output_folder = r"F:\科研实训\add_mapping_table_2"
-    word_path = r"F:\科研实训\add_mapping_table_2.docx"
+    output_folder = r"F:\科研实训\beautify_table"
+    word_path = r"F:\科研实训\beautify_table.docx"
     measure_times = 10
     column_number = 80
     row_number = 8

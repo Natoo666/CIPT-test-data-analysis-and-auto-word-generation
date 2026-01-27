@@ -8,6 +8,8 @@ from docx import Document
 from docx.shared import Inches 
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_ALIGN_VERTICAL
+from docx.oxml import OxmlElement
 from docx.shared import Pt
 # input_folder=r"F:\科研实训\20260116"
 # output_folder=r"F:\科研实训"
@@ -307,6 +309,40 @@ def devide_part(l):
 def insert_pitch_pic(doc,path):
     doc.add_picture(path) # adjust width=Inches(1.0) etc
 
+def apply_table_formatting(table, col_widths=None, cell_margin_twips=100):
+    # Center text and add roomy cell padding.
+    for row in table.rows:
+        for cell in row.cells:
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            for paragraph in cell.paragraphs:
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    if col_widths:
+        table.autofit = False
+        table.allow_autofit = False
+        for i, width in enumerate(col_widths):
+            table.columns[i].width = width
+
+    tbl = table._tbl
+    tblPr = tbl.tblPr
+    if tblPr is None:
+        tblPr = OxmlElement("w:tblPr")
+        tbl.append(tblPr)
+
+    tblCellMar = tblPr.find(qn("w:tblCellMar"))
+    if tblCellMar is None:
+        tblCellMar = OxmlElement("w:tblCellMar")
+        tblPr.append(tblCellMar)
+
+    for edge in ("top", "left", "bottom", "right"):
+        tag = qn(f"w:{edge}")
+        elem = tblCellMar.find(tag)
+        if elem is None:
+            elem = OxmlElement(f"w:{edge}")
+            tblCellMar.append(elem)
+        elem.set(qn("w:w"), str(cell_margin_twips))
+        elem.set(qn("w:type"), "dxa")
+
 def insert_pitch_table(doc,df):
     '''
     input dataframe form:
@@ -349,12 +385,11 @@ def insert_pitch_table(doc,df):
             table.cell(i, j).text = str(round(df.iloc[i-2, j],4)) 
             # index of pandas starts form data, whereas index of table starts from the very beginning
 
-
-
-
-
-
-
+    apply_table_formatting(
+        table,
+        col_widths=[Inches(0.9), Inches(1.25), Inches(1.25), Inches(1.0), Inches(1.25), Inches(1.25), Inches(1.0)],
+        cell_margin_twips=120,
+    )
     # 美化表格（注释掉）
     # from docx.shared import Pt
     # from docx.oxml.ns import nsdecls, qn
@@ -481,6 +516,12 @@ def insert_times_table2(doc, df):
         table.cell(repeated_times+1, j).text = format_number(df.iat[repeated_times+2, j]) # Mean
         table.cell(repeated_times+2, j).text = format_number(df.iat[repeated_times, j]) # std
         table.cell(repeated_times+3, j).text = format_number(df.iat[repeated_times+1, j]) # RSD
+
+    apply_table_formatting(
+        table,
+        col_widths=[Inches(1.0), Inches(1.6), Inches(1.6), Inches(1.2)],
+        cell_margin_twips=120,
+    )
 
 def add_title(doc, text):
     para = doc.add_paragraph()
@@ -680,6 +721,12 @@ def insert_mapping_table(doc,list_of_df,measuretimes,points):
     table.cell(rsd_row, 1).text = f"{round(rsd_lrs, 2)}%"
     table.cell(rsd_row, 2).text = f"{round(rsd_hrs, 2)}%"
     table.cell(rsd_row, 3).text = f"{round(rsd_tmr, 2)}%"
+
+    apply_table_formatting(
+        table,
+        col_widths=[Inches(1.1), Inches(1.6), Inches(1.6), Inches(1.2)],
+        cell_margin_twips=120,
+    )
 
         
 if __name__=="__main__":
