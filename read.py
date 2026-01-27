@@ -331,9 +331,9 @@ def insert_pitch_table(doc,df):
 
     cells = table.rows[0].cells
     header_lrs = cells[1].merge(cells[3])
-    header_lrs.text = '$Rs_{LRS}$'
+    header_lrs.text = 'Rs_LRS'
     header_hrs = cells[4].merge(cells[6])
-    header_hrs.text = '$Rs_{HRS}$'
+    header_hrs.text = 'Rs_HRS'
     param_cell = table.cell(0, 0).merge(table.cell(1, 0))
     param_cell.text = 'Pitch (μm)'
 

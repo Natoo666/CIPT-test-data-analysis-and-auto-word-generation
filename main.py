@@ -120,6 +120,7 @@ def run_pipeline(
         fig3.savefig(figure_path1, dpi=400)
         rd.add_image_centered(doc, figure_path1, width = Inches(5))
 
+        rd.add_title('多点mapping')
         rd.add_format_heading(doc,f"单点{column_arrangement[1]}测试")
         rd.insert_mapping_table(doc,times_table[j:j+len(points)], measure_times, points)
 
