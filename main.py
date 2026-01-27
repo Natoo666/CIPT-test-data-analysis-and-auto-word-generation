@@ -1,9 +1,16 @@
 ﻿import os
+import sys
 import pandas as pd
 import read as rd
 import RAfitting
 from docx import Document
 from docx.shared import Inches
+
+
+def resource_path(relative_path):
+    # Support PyInstaller onefile/onedir and normal script runs.
+    base_path = getattr(sys, "_MEIPASS", os.path.dirname(__file__))
+    return os.path.join(base_path, relative_path)
 
 
 def run_pipeline(
@@ -115,7 +122,8 @@ def run_pipeline(
             doc.add_page_break()
 
     rd.add_format_heading(doc,"3.4 多点mapping测试")
-    rd.add_image_centered(doc,r"F:\科研实训\final version\Mapping位置示意图.png",width=Inches(2))
+    mapping_image = resource_path("Mapping位置示意图.png")
+    rd.add_image_centered(doc, mapping_image, width=Inches(2))
     rd.add_title(doc, f"图{4*len(points)+1}. Mapping位置示意图")
 
     for i, j in enumerate([0,len(points)]):    

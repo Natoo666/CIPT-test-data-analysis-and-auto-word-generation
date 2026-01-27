@@ -5,7 +5,7 @@ a = Analysis(
     ['gui.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('Mapping位置示意图.png', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
