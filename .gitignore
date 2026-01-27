@@ -20,3 +20,6 @@ dist/
 # IDE 配置文件
 .vscode/
 .idea/
+
+# 配置持久化文件
+*.json

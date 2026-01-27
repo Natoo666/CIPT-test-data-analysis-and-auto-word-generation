@@ -373,7 +373,7 @@ def insert_pitch_table(doc,df):
     param_cell = table.cell(0, 0).merge(table.cell(1, 0))
     param_cell.text = 'Pitch (μm)'
 
-    sub_headers = ['Mean (Ω/□)', 'std (Ω/□)', 'RSD (%)', 
+    sub_headers = ['Mean(Ω/□)', 'std (Ω/□)', 'RSD (%)', 
     'Mean (Ω/□)', 'std (Ω/□)', 'RSD (%)']
 
     for i, name in enumerate(sub_headers):

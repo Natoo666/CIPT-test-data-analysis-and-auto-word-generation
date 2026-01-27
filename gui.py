@@ -1,5 +1,6 @@
 ﻿import os
 import threading
+import json
 
 os.environ.setdefault("MPLBACKEND", "Agg")
 
@@ -7,6 +8,8 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 
 from main import run_pipeline
+
+CONFIG_PATH = os.path.join(os.path.dirname(__file__), "gui_config.json")
 
 
 class App(ctk.CTk):
@@ -37,7 +40,9 @@ class App(ctk.CTk):
         self.ra_high0_var = ctk.StringVar(value="500.0")
         self.delta_ra_high_var = ctk.StringVar(value="500.0")
 
+        self._load_config()
         self._build_form()
+        self.protocol("WM_DELETE_WINDOW", self._on_close)
 
     def _build_form(self):
         row = 0
@@ -141,6 +146,7 @@ class App(ctk.CTk):
     def _start_run(self):
         self.run_button.configure(state="disabled")
         self._log("Starting...")
+        self._save_config()
         thread = threading.Thread(target=self._run_pipeline, daemon=True)
         thread.start()
 
@@ -195,6 +201,68 @@ class App(ctk.CTk):
             self.after(0, lambda: messagebox.showerror("Error", msg))
         finally:
             self.after(0, lambda: self.run_button.configure(state="normal"))
+
+    def _load_config(self):
+        if not os.path.isfile(CONFIG_PATH):
+            return
+        try:
+            with open(CONFIG_PATH, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except Exception:
+            return
+
+        mapping = {
+            "input_folder": self.input_var,
+            "output_folder": self.output_var,
+            "word_path": self.word_var,
+            "measure_times": self.measure_times_var,
+            "column_number": self.column_number_var,
+            "row_number": self.row_number_var,
+            "points": self.points_var,
+            "column_arrangement": self.column_arrangement_var,
+            "R_t0": self.r_t0_var,
+            "delta_R_t": self.delta_r_t_var,
+            "R_b0": self.r_b0_var,
+            "delta_R_b": self.delta_r_b_var,
+            "RA_low0_val": self.ra_low0_var,
+            "delta_RA_low": self.delta_ra_low_var,
+            "RA_high0_val": self.ra_high0_var,
+            "delta_RA_high": self.delta_ra_high_var,
+        }
+
+        for key, var in mapping.items():
+            value = data.get(key)
+            if value is not None:
+                var.set(str(value))
+
+    def _save_config(self):
+        data = {
+            "input_folder": self.input_var.get().strip(),
+            "output_folder": self.output_var.get().strip(),
+            "word_path": self.word_var.get().strip(),
+            "measure_times": self.measure_times_var.get().strip(),
+            "column_number": self.column_number_var.get().strip(),
+            "row_number": self.row_number_var.get().strip(),
+            "points": self.points_var.get().strip(),
+            "column_arrangement": self.column_arrangement_var.get().strip(),
+            "R_t0": self.r_t0_var.get().strip(),
+            "delta_R_t": self.delta_r_t_var.get().strip(),
+            "R_b0": self.r_b0_var.get().strip(),
+            "delta_R_b": self.delta_r_b_var.get().strip(),
+            "RA_low0_val": self.ra_low0_var.get().strip(),
+            "delta_RA_low": self.delta_ra_low_var.get().strip(),
+            "RA_high0_val": self.ra_high0_var.get().strip(),
+            "delta_RA_high": self.delta_ra_high_var.get().strip(),
+        }
+        try:
+            with open(CONFIG_PATH, "w", encoding="utf-8") as handle:
+                json.dump(data, handle, ensure_ascii=True, indent=2)
+        except Exception:
+            pass
+
+    def _on_close(self):
+        self._save_config()
+        self.destroy()
 
 
 if __name__ == "__main__":
