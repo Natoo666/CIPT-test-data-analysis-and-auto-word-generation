@@ -23,9 +23,9 @@ class App(ctk.CTk):
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(17, weight=1)
 
-        self.input_var = ctk.StringVar(value=r"C:\Users\OMEN\Desktop\数据处理\3组")
-        self.output_var = ctk.StringVar(value=r"F:\科研实训\output_3_test_for_gui_1")
-        self.word_var = ctk.StringVar(value=r"F:\科研实训\generated_report_with_gui_1.docx")
+        self.input_var = ctk.StringVar(value=r"")
+        self.output_var = ctk.StringVar(value=r"")
+        self.word_var = ctk.StringVar(value=r"")
         self.measure_times_var = ctk.StringVar(value="3")
         self.column_number_var = ctk.StringVar(value="24")
         self.row_number_var = ctk.StringVar(value="8")
