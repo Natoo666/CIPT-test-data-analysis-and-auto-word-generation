@@ -266,13 +266,13 @@ def plot_measuring_time3(df0, times, title=""):
 
     ax3.set_xlabel('Measuring Times',fontsize=15)
 
-    ax1.set_ylabel('RA_HRS(Ω·μm²)',fontsize=15)
+    ax1.set_ylabel('RA_HRS(times+1·μm²)',fontsize=15)
     ax2.set_ylabel('TMR(%)',fontsize=15)
     ax3.set_ylabel('RA_LRS(Ω·μm²)',fontsize=15)
     # set legend
-    l1.set_label(f'RSD(RA_HRS)={df0.iat[4,1]}')
-    l2.set_label(f'RSD(TMR)={df0.iat[4,3]}')
-    l3.set_label(f'RSD(RA_LRS)={df0.iat[4,2]}')
+    l1.set_label(f'RSD(RA_HRS)={df0.iat[times+1,1]}')
+    l2.set_label(f'RSD(TMR)={df0.iat[times+1,3]}')
+    l3.set_label(f'RSD(RA_LRS)={df0.iat[times+1,2]}')
     # collect labels and handles
     lines, labels = [], []
     for ax in [ax1, ax2, ax3]:
@@ -374,7 +374,7 @@ def insert_pitch_table(doc,df):
     param_cell.text = 'Pitch (μm)'
 
     sub_headers = ['Mean(Ω/□)', 'std (Ω/□)', 'RSD (%)', 
-    'Mean (Ω/□)', 'std (Ω/□)', 'RSD (%)']
+    'Mean(Ω/□)', 'std (Ω/□)', 'RSD (%)']
 
     for i, name in enumerate(sub_headers):
          table.cell(1, i + 1).text = name
