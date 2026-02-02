@@ -24,6 +24,8 @@ def run_pipeline(
     column_arrangement=None,
     ra_params=None,
 ):
+    pic_num_ahead=1
+    table_num_ahead=1
     if points is None:
         points = [1]
     if column_arrangement is None:
@@ -93,13 +95,13 @@ def run_pipeline(
             rd.add_image_centered(doc, points_data[0], width=Inches(5))
             rd.add_title(
                 doc,
-                f"图{i*len(points)*2+j*2+1}. "
+                f"图{i*len(points)*2+j*2+1+pic_num_ahead}. "
                 f"{column_arrangement[i]} Pitch Point {points[j]}",
             )
 
             rd.add_title(
                 doc,
-                f"表{i*len(points)*2+j*2+1}. "
+                f"表{i*len(points)*2+j*2+1+table_num_ahead}. "
                 f"{column_arrangement[i]} Pitch 重复性分析 Point {points[j]}",
             )
             rd.insert_pitch_table(doc, points_data[1])
@@ -109,13 +111,13 @@ def run_pipeline(
             rd.add_image_centered(doc, points_data[2], width=Inches(5))
             rd.add_title(
                 doc,
-                f"图{i*len(points)*2+j*2+2}. "
+                f"图{i*len(points)*2+j*2+2+pic_num_ahead}. "
                 f"{column_arrangement[i]} Times Point {points[j]}",
             )
 
             rd.add_title(
                 doc,
-                f"表{i*len(points)*2+j*2+2}. "
+                f"表{i*len(points)*2+j*2+2+table_num_ahead}. "
                 f"{column_arrangement[i]} Times 重复性分析 Point {points[j]}",
             )
             rd.insert_times_table2(doc, points_data[3])
