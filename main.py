@@ -92,7 +92,7 @@ def run_pipeline(
         headings = ["3.2 单点按压重复性测试", "3.3 单点稳定性测试"]
         rd.add_format_heading(doc, headings[i])
         for j, points_data in enumerate(part):
-            rd.add_image_centered(doc, points_data[0], width=Inches(5))
+            rd.add_image_centered(doc, points_data[0], width=Inches(4))
             rd.add_title(
                 doc,
                 f"图{i*len(points)*2+j*2+1+pic_num_ahead}. "
@@ -108,7 +108,7 @@ def run_pipeline(
 
             doc.add_page_break()
 
-            rd.add_image_centered(doc, points_data[2], width=Inches(5))
+            rd.add_image_centered(doc, points_data[2], width=Inches(4))
             rd.add_title(
                 doc,
                 f"图{i*len(points)*2+j*2+2+pic_num_ahead}. "
@@ -125,7 +125,7 @@ def run_pipeline(
 
     rd.add_format_heading(doc,"3.4 多点mapping测试")
     mapping_image = resource_path("Mapping位置示意图.png")
-    rd.add_image_centered(doc, mapping_image, width=Inches(2))
+    rd.add_image_centered(doc, mapping_image, width=Inches(1.5))
     rd.add_title(doc, f"图{4*len(points)+1}. Mapping位置示意图")
 
     for i, j in enumerate([0,len(points)]):    
@@ -133,10 +133,11 @@ def run_pipeline(
         fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
         figure_path1 = os.path.join(output_folder, f"{column_arrangement[i]}.png")
         fig3.savefig(figure_path1, dpi=400)
-        rd.add_image_centered(doc, figure_path1, width = Inches(5))
+        rd.add_image_centered(doc, figure_path1, width = Inches(3.6))
 
         rd.add_title(doc,'多点mapping')
         rd.insert_mapping_table(doc,times_table[j:j+len(points)], measure_times, points)
+        doc.add_page_break()
 
     
 

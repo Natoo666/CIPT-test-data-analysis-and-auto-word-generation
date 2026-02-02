@@ -382,7 +382,7 @@ def insert_pitch_table(doc,df):
     # fill in data. 
     for i in range(2, 10):  
         for j in range(0,7): 
-            table.cell(i, j).text = str(round(df.iloc[i-2, j],4)) 
+            table.cell(i, j).text = str(round(df.iloc[i-2, j],6)) 
             # index of pandas starts form data, whereas index of table starts from the very beginning
 
     apply_table_formatting(
@@ -692,7 +692,6 @@ def insert_mapping_table(doc,list_of_df,measuretimes,points):
     for i, pos in enumerate(x, start=1):
         table.cell(i, 0).text = str(pos)
         table.cell(i, 1).text = fmt_val(y_RA_LRS[i-1])
-        table.cell(i, 2).text = fmt_val(y_RA_HRS[i-1])
         table.cell(i, 3).text = fmt_val(TMR[i-1])
 
     # std and RSD rows (sample std, ddof=1)
