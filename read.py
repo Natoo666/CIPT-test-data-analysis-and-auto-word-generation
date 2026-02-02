@@ -8,7 +8,7 @@ from docx import Document
 from docx.shared import Inches 
 from docx.oxml.ns import qn
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_ALIGN_VERTICAL
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.shared import Pt
 # input_folder=r"F:\科研实训\20260116"
@@ -309,8 +309,9 @@ def devide_part(l):
 def insert_pitch_pic(doc,path):
     doc.add_picture(path) # adjust width=Inches(1.0) etc
 
-def apply_table_formatting(table, col_widths=None, cell_margin_twips=100):
+def apply_table_formatting(table, col_widths=None, cell_margin_twips=100, cell_margin_twips_v=None):
     # Center text and add roomy cell padding.
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
     for row in table.rows:
         for cell in row.cells:
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
@@ -334,13 +335,15 @@ def apply_table_formatting(table, col_widths=None, cell_margin_twips=100):
         tblCellMar = OxmlElement("w:tblCellMar")
         tblPr.append(tblCellMar)
 
+    v_margin = cell_margin_twips if cell_margin_twips_v is None else cell_margin_twips_v
     for edge in ("top", "left", "bottom", "right"):
         tag = qn(f"w:{edge}")
         elem = tblCellMar.find(tag)
         if elem is None:
             elem = OxmlElement(f"w:{edge}")
             tblCellMar.append(elem)
-        elem.set(qn("w:w"), str(cell_margin_twips))
+        margin = v_margin if edge in ("top", "bottom") else cell_margin_twips
+        elem.set(qn("w:w"), str(margin))
         elem.set(qn("w:type"), "dxa")
 
 def insert_pitch_table(doc,df):
@@ -373,8 +376,8 @@ def insert_pitch_table(doc,df):
     param_cell = table.cell(0, 0).merge(table.cell(1, 0))
     param_cell.text = 'Pitch (μm)'
 
-    sub_headers = ['Mean(Ω/□)', 'std (Ω/□)', 'RSD (%)', 
-    'Mean(Ω/□)', 'std (Ω/□)', 'RSD (%)']
+    sub_headers = ['Mean(Ω/□)', 'std  (Ω/□)', 'RSD  (%)', 
+    'Mean(Ω/□)', 'std  (Ω/□)', 'RSD  (%)']
 
     for i, name in enumerate(sub_headers):
          table.cell(1, i + 1).text = name
@@ -382,13 +385,14 @@ def insert_pitch_table(doc,df):
     # fill in data. 
     for i in range(2, 10):  
         for j in range(0,7): 
-            table.cell(i, j).text = str(round(df.iloc[i-2, j],6)) 
+            table.cell(i, j).text = str(round(df.iloc[i-2, j],4)) 
             # index of pandas starts form data, whereas index of table starts from the very beginning
 
     apply_table_formatting(
         table,
-        col_widths=[Inches(0.9), Inches(1.25), Inches(1.25), Inches(1.0), Inches(1.25), Inches(1.25), Inches(1.0)],
-        cell_margin_twips=120,
+        col_widths=[Inches(0.95), Inches(1.30), Inches(1.05), Inches(1.05), Inches(1.30), Inches(1.05), Inches(1.05)],
+        cell_margin_twips=40,
+        cell_margin_twips_v=120,
     )
     # 美化表格（注释掉）
     # from docx.shared import Pt
@@ -681,7 +685,7 @@ def insert_mapping_table(doc,list_of_df,measuretimes,points):
     table = doc.add_table(rows=row_count, cols=4)
     table.style = 'Table Grid'
 
-    header = ['position number', 'RA_LRS (Ω·μm²)', 'RA_HRS (Ω·μm²)', 'TMR (%)']
+    header = ['No. point', 'RA_LRS (Ω·μm²)', 'RA_HRS (Ω·μm²)', 'TMR (%)']
     for i, headername in enumerate(header):
         table.cell(0, i).text = headername
 
