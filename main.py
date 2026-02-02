@@ -129,7 +129,7 @@ def run_pipeline(
     for i, j in enumerate([0,len(points)]):    
         rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
         fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
-        figure_path1 = os.path.join(output_folder, f"{column_arrangement[0]}.png")
+        figure_path1 = os.path.join(output_folder, f"{column_arrangement[i]}.png")
         fig3.savefig(figure_path1, dpi=400)
         rd.add_image_centered(doc, figure_path1, width = Inches(5))
 
