@@ -696,7 +696,7 @@ def insert_mapping_table(doc,list_of_df,measuretimes,points):
     for i, pos in enumerate(x, start=1):
         table.cell(i, 0).text = str(pos)
         table.cell(i, 1).text = fmt_val(y_RA_LRS[i-1])
-        table.cell(i, 1).text = fmt_val(y_RA_HRS[i-1])
+        table.cell(i, 2).text = fmt_val(y_RA_HRS[i-1])
         table.cell(i, 3).text = fmt_val(TMR[i-1])
 
     # std and RSD rows (sample std, ddof=1)
