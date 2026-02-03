@@ -41,14 +41,14 @@ def run_pipeline(
         input_folder, row_number, column_number
     )
     pitch_table = []
-    times_table = []
+    times_table = [] # 按压重复按压重复……
     pitch_pic_path = []
     times_pic_path = []
 
     for j, data_array in enumerate(all_data_arrays):
         measurements = rd.group_data_by_measurement_method(
             data_array, row_number, column_number
-        )
+        ) #0 按压 1 重复
         for i, measurement in enumerate(measurements):
             result_table = rd.generate_Pitch_table(
                 measurement, pitch_values, measure_times
@@ -128,15 +128,19 @@ def run_pipeline(
     rd.add_image_centered(doc, mapping_image, width=Inches(1.5))
     rd.add_title(doc, f"图{4*len(points)+1+pic_num_ahead}. Mapping位置示意图")
 
+    pic_count=len(times_pic_path)+len(pitch_pic_path)+1 # Mapping位置示意图
+    table_count=pic_count
     for i, j in enumerate([0,len(points)]):    
         rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
-        fig3=rd.plot_points(times_table[j:j+len(points)], measure_times, points)
+        fig3=rd.plot_points(times_table[i::2], measure_times, points)
         figure_path1 = os.path.join(output_folder, f"{column_arrangement[i]}.png")
         fig3.savefig(figure_path1, dpi=400)
         rd.add_image_centered(doc, figure_path1, width = Inches(3.6))
 
-        rd.add_title(doc,'多点mapping')
-        rd.insert_mapping_table(doc,times_table[j:j+len(points)], measure_times, points)
+
+        rd.add_title(doc,f"图{pic_count+(i+1)}.  mapping测试误差分析（{column_arrangement[i]}测试）")
+        rd.add_title(doc,f'表{table_count+(i+1)}. mapping测试误差分析（{column_arrangement[i]}测试）')
+        rd.insert_mapping_table(doc,times_table[i::2], measure_times, points)
         doc.add_page_break()
 
     
@@ -146,13 +150,13 @@ def run_pipeline(
     return word_path
 
 if __name__ == "__main__":
-    input_folder = r"F:\科研实训\20260117"
-    output_folder = r"F:\科研实训\beautify_table"
-    word_path = r"F:\科研实训\beautify_table.docx"
+    input_folder = r"F:\科研实训\20260129\原始数据"
+    output_folder = r"F:\科研实训\test fresh start 0129"
+    word_path = r"F:\科研实训\test_fresh_start_0129.docx"
     measure_times = 10
     column_number = 80
     row_number = 8
-    points = [1,2]
+    points = [2,3,4,5]
     column_arrangement = ["按压", "重复", "按压", "重复"]
     ra_params = RAfitting.DEFAULT_PARAMS
 
