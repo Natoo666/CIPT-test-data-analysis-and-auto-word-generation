@@ -620,6 +620,10 @@ def plot_points(list_of_df, measuretimes, points):
                  capsize=5, 
                  linestyle=None, 
                  label=r'$RA_{\mathrm{high}} \pm \mathrm{std}$')
+    plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']  # 支持中文
+    plt.rcParams['axes.unicode_minus'] = False  # 正常显示负号
+    ax1.xaxis.set_major_locator(MaxNLocator(integer=True))
+    ax1.grid(True, linestyle='--', alpha=0.5)
     ax2=ax1.twinx()
 
     ax2.errorbar(x, TMR,
@@ -646,9 +650,10 @@ def plot_points(list_of_df, measuretimes, points):
     # set legend
     ax1.legend(lines, labels, bbox_to_anchor=(0., 1.02, 1., .102), loc='lower left',
                       ncols=3, mode="expand", borderaxespad=0. ,fontsize=11)
-    ax2.margins(y=0.8)
+    # ax2.margins(y=0.8)
+    ax2.set_ylim(0, 250)
     ax1.margins(y=0.2)
-
+    plt.title('参数平均值与标准差', fontsize=20, pad=40)
     plt.close()
     return fig
 

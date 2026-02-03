@@ -126,7 +126,7 @@ def run_pipeline(
     rd.add_format_heading(doc,"3.4 多点mapping测试")
     mapping_image = resource_path("Mapping位置示意图.png")
     rd.add_image_centered(doc, mapping_image, width=Inches(1.5))
-    rd.add_title(doc, f"图{4*len(points)+1}. Mapping位置示意图")
+    rd.add_title(doc, f"图{4*len(points)+1+pic_num_ahead}. Mapping位置示意图")
 
     for i, j in enumerate([0,len(points)]):    
         rd.add_format_heading(doc,f"单点{column_arrangement[i]}测试")
