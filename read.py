@@ -42,6 +42,31 @@ def collect_data_in_arrays (input_folder,row_number,column_number):
             print(f"Extracted file {file_count}: {file_name}") 
     return all_data_arrays,pitch
 
+def collect_data_only_pushups(input_folder):
+    all_data_arrays=[]
+    for file_name in sorted(os.listdir(input_folder)):
+        if file_name.endswith('.csv'):
+            file_path = os.path.join(input_folder,file_name)
+            df = pd.read_csv(file_path, header=None)
+            array = df.to_numpy()
+            all_data_arrays.append(array)
+    return all_data_arrays
+
+def extract_pitch(all_data_arrays):
+    pitch = all_data_arrays[0][0:,0] # first array, all rows, first column
+    return pitch
+
+def extract_pure_R(all_data_arrays,row_number,column_number):
+    pure_R_arrays = []
+    for data_array in all_data_arrays:
+        pure_R = purify_data(cut_data(data_array, row_number, column_number), row_number, column_number)
+        pure_R_arrays.append(pure_R)
+    return pure_R_arrays
+
+
+    
+
+
 def cut_data(data_array,row_number,column_number):
     return data_array[0:row_number, 0:column_number]
 def purify_data(data_array,row_number,column_number):
