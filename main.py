@@ -85,6 +85,35 @@ def run_pipeline(
             fig2.savefig(figure_path, dpi=400)
             times_pic_path.append(figure_path)
 
+    titlelist=[
+    "图. 按压重复性测试 Point ",
+    "表. 按压 Pitch 重复性分析 Point", 
+    "图. 重复按压拟合数据 Point ",
+    "表. 重复按压拟合数据 Point ",  
+    "图. 单点重复性测试 Point ",
+    "表. 单点 Pitch 重复性分析 Point", 
+    "图. 单点重复拟合数据 Point ",
+    "表. 单点重复拟合数据 Point ",
+    ]
+    def add_name1(n,m):
+        return f"图{n}. 按压重复性测试 Point {m}"
+    def add_name2(n,m):
+        return f"表{n}. 按压 Pitch 重复性分析 Point {m}"   
+    def add_name3(n,m):
+        return f"图{n}. 重复按压拟合数据 Point {m}"
+    def add_name4(n,m):
+        return f"表{n}. 重复按压拟合数据 Point {m}"
+    def add_name5(n,m):
+        return f"图{n}. 单点重复性测试 Point {m}"
+    def add_name6(n,m):
+        return f"表{n}. 单点 Pitch 重复性分析 Point {m}"
+    def add_name7(n,m):
+        return f"图{n}. 单点重复拟合数据 Point {m}"
+    def add_name8(n,m):
+        return f"表{n}. 单点重复拟合数据 Point {m}"
+    
+
+
     doc = Document()
     zipped_list = zip(pitch_pic_path, pitch_table, times_pic_path, times_table)
     divided_lists = rd.devide_part(list(zipped_list))
@@ -93,33 +122,49 @@ def run_pipeline(
         rd.add_format_heading(doc, headings[i])
         for j, points_data in enumerate(part):
             rd.add_image_centered(doc, points_data[0], width=Inches(4))
-            rd.add_title(
-                doc,
-                f"图{i*len(points)*2+j*2+1+pic_num_ahead}. "
-                f"{column_arrangement[i]} Pitch Point {points[j]}",
-            )
+            if i==0:
+                rd.add_title(
+                    doc,
+                    add_name1(i*len(points)*2+j*2+1+pic_num_ahead, points[j]),
+                )
+                rd.add_title(
+                    doc,
+                    add_name2(i*len(points)*2+j*2+1+table_num_ahead, points[j]),
+                )
+            else:
+                rd.add_title(
+                    doc,
+                    add_name5(i*len(points)*2+j*2+1+pic_num_ahead, points[j]),
+                )
+                rd.add_title(
+                    doc,
+                    add_name6(i*len(points)*2+j*2+1+table_num_ahead, points[j]),
+                )
 
-            rd.add_title(
-                doc,
-                f"表{i*len(points)*2+j*2+1+table_num_ahead}. "
-                f"{column_arrangement[i]} Pitch 重复性分析 Point {points[j]}",
-            )
             rd.insert_pitch_table(doc, points_data[1])
 
             doc.add_page_break()
 
             rd.add_image_centered(doc, points_data[2], width=Inches(4))
-            rd.add_title(
-                doc,
-                f"图{i*len(points)*2+j*2+2+pic_num_ahead}. "
-                f"{column_arrangement[i]} Times Point {points[j]}",
-            )
-
-            rd.add_title(
-                doc,
-                f"表{i*len(points)*2+j*2+2+table_num_ahead}. "
-                f"{column_arrangement[i]} Times 重复性分析 Point {points[j]}",
-            )
+            if i==0:
+                rd.add_title(
+                    doc,
+                    add_name3(i*len(points)*2+j*2+2+pic_num_ahead, points[j]),
+                )
+                rd.add_title(
+                    doc,
+                    add_name4(i*len(points)*2+j*2+2+table_num_ahead, points[j]),
+                )
+            else:
+                rd.add_title(
+                    doc,
+                    add_name7(i*len(points)*2+j*2+2+pic_num_ahead, points[j]),
+                )
+                rd.add_title(
+                    doc,
+                    add_name8(i*len(points)*2+j*2+2+table_num_ahead, points[j]),
+                )
+            
             rd.insert_times_table2(doc, points_data[3])
             doc.add_page_break()
 
@@ -138,7 +183,7 @@ def run_pipeline(
         rd.add_image_centered(doc, figure_path1, width = Inches(3.6))
 
 
-        rd.add_title(doc,f"图{pic_count+(i+1)}.  mapping测试误差分析（{column_arrangement[i]}测试）")
+        rd.add_title(doc,f"图{pic_count+(i+1)}. mapping测试误差分析（{column_arrangement[i]}测试）")
         rd.add_title(doc,f'表{table_count+(i+1)}. mapping测试误差分析（{column_arrangement[i]}测试）')
         rd.insert_mapping_table(doc,times_table[i::2], measure_times, points)
         doc.add_page_break()
