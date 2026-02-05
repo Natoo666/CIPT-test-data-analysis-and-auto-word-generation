@@ -45,7 +45,7 @@ for i, measurement in enumerate(pure_R_arrays):
     pitch_table.append(result_table)
 
     fig1 = rd.plot_R_vs_pitch(measurement, pitch, measure_times)
-    figure_path = os.path.ioin(
+    figure_path = os.path.join(
         output_folder, f"P{points[i]}_pitch_plot_按压.png"
     )
     fig1.savefig(figure_path, dpi=400)
