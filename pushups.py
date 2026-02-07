@@ -5,13 +5,13 @@ import read as rd
 import RAfitting
 from docx import Document
 from docx.shared import Inches
-input_folder = r"F:\科研实训\20260129\原始数据"
-output_folder = r"F:\科研实训\test fresh start 0129"
-word_path = r"F:\科研实训\test_fresh_start_0129.docx"
-measure_times = 15
-column_number = 60
+input_folder = r"F:\科研实训\原始数据1"
+output_folder = r"F:\科研实训\new_test_output1"
+word_path = r"F:\科研实训\test_0207.docx"
+measure_times = 2
+column_number = 8
 row_number = 8
-points = [2,3,4,5]
+points = [2,3]
 ra_params = RAfitting.DEFAULT_PARAMS
 
 pic_num_ahead=1
@@ -53,7 +53,7 @@ for i, measurement in enumerate(pure_R_arrays):
 
     df = pd.DataFrame(
         rd.match_import_form(
-            measurement, pitch, row_number, column_number // 2
+            measurement, pitch, row_number, column_number
         )
     )
     subfolder_name = f"P{points[i]}_按压"
@@ -78,8 +78,6 @@ def add_name3(n,m):
     return f"图{n}. 重复按压拟合数据 Point {m}"
 def add_name4(n,m):
     return f"表{n}. 重复按压拟合数据 Point {m}"
-def add_name5(n,m):
-    return f"图{n}. 单点重复性测试 Point {m}"
 
 doc = Document()
 zipped_list = zip(pitch_pic_path, pitch_table, times_pic_path, times_table)

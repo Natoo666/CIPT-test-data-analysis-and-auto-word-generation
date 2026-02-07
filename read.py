@@ -52,8 +52,8 @@ def collect_data_only_pushups(input_folder):
             all_data_arrays.append(array)
     return all_data_arrays
 
-def extract_pitch(all_data_arrays):
-    pitch = all_data_arrays[0][0:,0] # first array, all rows, first column
+def extract_pitch(all_data_arrays,row_number):
+    pitch = all_data_arrays[0][0:row_number,0] # first array, all rows, first column
     return pitch
 
 def extract_pure_R(all_data_arrays,row_number,column_number):
@@ -166,7 +166,7 @@ def plot_R_vs_pitch(measurement, pitch, measure_times):
 
 def match_import_form(measurement,pitch,row,column):
     ''' Since the logic of step2 (RA.py) is unclear, it's better not to change any of it. Hence add a function to match its original input form'''
-    # 1. 创建目标形状的空矩阵 (8, 40)
+    # 1. 创建目标形状的空矩阵 
     new_matrix = np.empty((row, column))
 
     # 2. 偶数列 (0, 2, 4...) 填充 pitch
