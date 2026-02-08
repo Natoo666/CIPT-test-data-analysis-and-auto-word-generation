@@ -29,7 +29,7 @@ def _merge_params(params):
 def pile(df, output_dir, measuretimes, params=None):
     params = _merge_params(params)
     os.makedirs(output_dir, exist_ok=True)
-    print(f"📁 输出目录: {output_dir}")
+    print(f"[输出目录] {output_dir}")
     
     # if df.shape[1] != 40:
     #     raise ValueError(f"❌ Excel 列数错误！期望 40 列，实际 {df.shape[1]} 列")
@@ -50,7 +50,7 @@ def pile(df, output_dir, measuretimes, params=None):
         HRS = df.iloc[:, hrs_col].astype(float).values
 
         if not np.allclose(s_lrs, s_hrs, rtol=1e-5, atol=1e-8):
-            print(f"⚠️ 警告：组 {i+1} 的 s 值在 LRS 和 HRS 中不完全一致，以 LRS 为准。")
+            print(f"[警告] 组 {i+1} 的 s 值在 LRS 和 HRS 中不完全一致，以 LRS 为准。")
 
         s = s_lrs
         result = fit_one_group(s, LRS, HRS, i + 1, params)
@@ -230,12 +230,12 @@ def pile(df, output_dir, measuretimes, params=None):
     analysis_df.to_excel(os.path.join(output_dir, 'analysis.xlsx'), index=False)
 
     # 打印统计摘要
-    print("\n📊 统计分析结果:")
+    print("\n[统计分析结果]")
     print("="*60)
     print(f"RA_low:  平均值={ra_low_mean:.2f}, 标准差={ra_low_std:.2f}, RSD={ra_low_rsd:.2f}%")
     print(f"RA_high: 平均值={ra_high_mean:.2f}, 标准差={ra_high_std:.2f}, RSD={ra_high_rsd:.2f}%")
     print(f"TMR:     平均值={tmr_mean:.2f}%, 标准差={tmr_std:.2f}, RSD={tmr_rsd:.2f}%")
-    print(f"\n✅ 所有结果已保存至: {output_dir}")
+    print(f"\n[完成] 所有结果已保存至: {output_dir}")
 
     return analysis_df
 # ==============================
@@ -291,7 +291,7 @@ def fit_one_group(s, LRS, HRS, group_idx, params):
         R2_low = 1 - (ss_res_low / ss_tot_low) if ss_tot_low != 0 else np.nan
             
     except Exception as e:
-        print(f"❌ LRS 拟合失败（组 {group_idx}）: {e}")
+        print(f"[错误] LRS 拟合失败（组 {group_idx}）: {e}")
         return None
 
     # --- HRS 拟合 ---
@@ -314,7 +314,7 @@ def fit_one_group(s, LRS, HRS, group_idx, params):
         R2_high = 1 - (ss_res_high / ss_tot_high) if ss_tot_high != 0 else np.nan
             
     except Exception as e:
-        print(f"❌ HRS 拟合失败（组 {group_idx}）: {e}")
+        print(f"[错误] HRS 拟合失败（组 {group_idx}）: {e}")
         return None
 
     TMR = (RA_high_fit - RA_low_fit) / RA_low_fit

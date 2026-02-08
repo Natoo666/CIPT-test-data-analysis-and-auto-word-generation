@@ -12,7 +12,16 @@ measure_times = 2
 column_number = 8
 row_number = 8
 points = [2,3]
-ra_params = RAfitting.DEFAULT_PARAMS
+ra_params = {
+    "R_t0": 20.0,
+    "delta_R_t": 15.0,
+    "R_b0": 1.0,
+    "delta_R_b": 1.0,
+    "RA_low0_val": 260.0,
+    "delta_RA_low": 200.0,
+    "RA_high0_val": 500.0,
+    "delta_RA_high": 500.0,
+}
 
 pic_num_ahead=1
 table_num_ahead=pic_num_ahead
@@ -25,7 +34,7 @@ fitting_folder = os.path.join(output_folder, "Fitting_result") # fitting result 
 os.makedirs(fitting_folder, exist_ok=True)
 
 pitch_table = []
-times_table = [] 
+times_table = [] # what the hell is a times table ?? write proper annotation next time bro !
 pitch_pic_path = []
 times_pic_path = []
 
@@ -109,24 +118,27 @@ for j, points_data in enumerate(zipped_list):
     rd.insert_times_table2(doc, points_data[3])
     doc.add_page_break()
 
-    rd.add_format_heading(doc,"3.4 多点mapping测试")
-    mapping_image = resource_path("Mapping位置示意图.png")
-    rd.add_image_centered(doc, mapping_image, width=Inches(1.5))
-    rd.add_title(doc, f"图{4*len(points)+1+pic_num_ahead}. Mapping位置示意图")
+# rd.add_format_heading(doc,"3.4 多点mapping测试")
+# mapping_image = resource_path("Mapping位置示意图.png")
+# rd.add_image_centered(doc, mapping_image, width=Inches(1.5))
+# rd.add_title(doc, f"图{4*len(points)+1+pic_num_ahead}. Mapping位置示意图")
 
-    pic_count=len(times_pic_path)+len(pitch_pic_path)+1 # Mapping位置示意图
-    table_count=pic_count
-    for i, j in enumerate([0,len(points)]):    
-        rd.add_format_heading(doc,f"单点按压测试")
-        fig3=rd.plot_points(times_table[i::2], measure_times, points)
-        figure_path1 = os.path.join(output_folder, f"按压.png")
-        fig3.savefig(figure_path1, dpi=400)
-        rd.add_image_centered(doc, figure_path1, width = Inches(3.6))
+# pic_count=len(times_pic_path)+len(pitch_pic_path)+1 # Mapping位置示意图
+# table_count=pic_count
 
+   
+# rd.add_format_heading(doc,f"单点按压测试")
 
-        rd.add_title(doc,f"图{pic_count+(i+1)}. mapping测试误差分析（按压测试）")
-        rd.add_title(doc,f'表{table_count+(i+1)}. mapping测试误差分析（按压测试）')
-        rd.insert_mapping_table(doc,times_table[i::2], measure_times, points)
-        doc.add_page_break()
+# print(times_table)
+# input()
+# fig3=rd.plot_points(times_table, measure_times, points)
+# figure_path1 = os.path.join(output_folder, f"按压.png")
+# fig3.savefig(figure_path1, dpi=400)
+# rd.add_image_centered(doc, figure_path1, width = Inches(3.6))
+
+# rd.add_title(doc,f"图{pic_count+(i+1)}. mapping测试误差分析（按压测试）")
+# rd.add_title(doc,f'表{table_count+(i+1)}. mapping测试误差分析（按压测试）')
+# rd.insert_mapping_table(doc,times_table[i::2], measure_times, points)
+# doc.add_page_break()
         
 doc.save(word_path)
